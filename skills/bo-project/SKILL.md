@@ -1,5 +1,5 @@
 ---
-description: Work with Business Online Project module — project management, departments, timelines, QCPs, and dashboards. Auto-invoked for project tracking, resource allocation, and project status reporting.
+description: Use when the user asks about a project, department, milestone, budget, project status, or project timeline in Business Online. Covers lookup and updates through the Projects connector.
 argument-hint: "[project name or ID to look up]"
 allowed-tools:
   - Read

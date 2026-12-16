@@ -24,19 +24,21 @@ There is nothing to build, install, or configure locally. The connection to BO r
 
 ## How the Plugin Is Organized
 
-- `skills/` — Five guides that tell Claude how to work with each BO module:
+- `skills/` — Workflows and module guides. The six design workflows are skills so they load when the request matches, without a slash command. Descriptions say when to use them:
+  - `status/` — Dashboard across pipeline, projects, and open NCRs
+  - `qcp/` — QCP template design, migration, and continuation (assets in `assets/qcp/`)
+  - `checklist/` — Checklist and form templates (assets in `assets/checklist/`)
+  - `risk/` — Risk-assessment templates, usually from an Excel register (assets in `assets/risk/`)
+  - `process/` — Process diagrams for BO Atlas (assets in `assets/process/`)
+  - `vocabulary/` — Risk sources, barrier library, compliance obligations (assets in `assets/vocabulary/`)
   - `bo-crm/` — Customers, contacts, leads, pipeline, MEDDIC qualification
   - `bo-project/` — Projects, departments, types, dashboards
   - `bo-hr/` — HR and personnel guidance (read-only — **no live data access yet**)
   - `bo-khms/` — QHSE: NCR/avvik reporting, quality management
   - `bo-guide/` — General platform overview and architecture
+- `commands/` — Thin aliases for the six workflow skills, kept so `/bo:status` and the other slash names still resolve. Marked `disable-model-invocation` so they do not compete with the skills.
+- `hooks/hooks.json` — SessionStart brief, and a UserPromptSubmit hint when a file is attached. Runs in Claude Code and in Cowork on the computer. Ignored in ordinary claude.ai chat.
 - `agents/bo-assistant.md` — A BO specialist persona that knows all modules
-- `commands/status.md` — The `/bo:status` dashboard command
-- `commands/qcp.md` — The `/bo:qcp` QCP-template design command (assets in `assets/qcp/`)
-- `commands/checklist.md` — The `/bo:checklist` checklist-template design command (assets in `assets/checklist/`)
-- `commands/risk.md` — The `/bo:risk` risk-assessment-template design command (assets in `assets/risk/`)
-- `commands/process.md` — The `/bo:process` process-diagram design command (assets in `assets/process/`)
-- `commands/vocabulary.md` — The `/bo:vocabulary` risk-vocabulary maintenance command (assets in `assets/vocabulary/`)
 - `scripts/` — Release checks, not runtime: `check-schema-sync.sh` (vendored schemas and interfaces still match upstream), `check-qcp-template.mjs` (will a QCP `<Title>.txt` open in QCPAdmin as the QCP it describes), `check-ra-vocabulary.mjs` (will a `.ra.json` import without hand reconciliation; optionally with a not-yet-imported vocabulary file as overlay), `check-ra-vocabularies.mjs` (will a `.vocabularies.json` import as the creates and updates it describes, and what will the preview show) and `check-process-diagram.mjs` (will a `.diagram.json` import as the diagram it describes, and what will the Atlas review dialog say)
 - `docs/brukermanual/` — 63 Norwegian user manual files organized by module. Skills reference these for detailed guidance.
 

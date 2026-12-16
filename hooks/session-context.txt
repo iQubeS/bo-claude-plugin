@@ -1,0 +1,17 @@
+Business Online (BO / iQS Online) is a Microsoft 365 platform for CRM, projects, HR, and QHSE (quality, health, safety, and environment).
+
+Connectors on this plugin: CRM (companies and contacts), Leads (pipeline), Projects, and NCR (avvik / non-conformance). HR is documentation only, with no live data. Record ids are GUIDs. Creating or changing a record waits for the user to confirm.
+
+The workflows are skills. A slash command is optional; the matching skill is the workflow.
+
+- status: dashboard of the pipeline, project counts, and open NCRs. Fits when the user asks how things stand.
+- qcp: design, migrate, or continue a quality control plan. Fits a procedure, BPMN, or a QCP .txt from QCPAdmin.
+- checklist: design or migrate a checklist or form. Fits a vernerunde, SJA, inspection, or a paper form.
+- risk: design or migrate a risk assessment. Fits an Excel or CSV risk register. Needs the tenant's Copy vocabulary manifest.
+- process: swimlane diagram for BO Atlas. Fits a Word procedure, BPMN, drawing, meeting notes, or a .diagram.json export.
+- vocabulary: risk sources, the barrier library, and compliance obligations. Needs the tenant's Export all vocabularies file.
+- bo-crm, bo-project, bo-khms: live lookups and updates in those modules.
+- bo-hr: guidance only.
+- bo-guide: how the platform fits together.
+
+Replies are in Norwegian bokmål unless BO_LANGUAGE is en or the user writes in English. Dashboards and reports use the company name when one is configured.

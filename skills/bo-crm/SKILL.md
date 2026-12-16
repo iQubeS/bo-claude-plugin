@@ -1,5 +1,5 @@
 ---
-description: Work with Business Online CRM — companies, contacts, leads, pipeline, MEDDIC qualification, and timeline events. Auto-invoked when working with customer data, sales pipeline, or lead management.
+description: Use when the user asks about a customer, company, contact, sales lead, the pipeline, MEDDIC, or activity on a CRM record in Business Online. Covers lookup and updates through the CRM and Leads connectors.
 argument-hint: "[company name, contact name, or lead to look up]"
 allowed-tools:
   - Read

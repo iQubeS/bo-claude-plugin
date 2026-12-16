@@ -1,5 +1,5 @@
 ---
-description: Business Online HR/Personnel module guidance — employee management, onboarding, absence tracking, and organizational structure. Use when working with HR data, employee records, or personnel processes.
+description: Use when the user asks about employees, onboarding, absence, competence, or the personnel module in Business Online. Guidance and documentation only; there is no HR connector and no live HR data.
 argument-hint: "[HR topic, process, or question]"
 allowed-tools:
   - Read

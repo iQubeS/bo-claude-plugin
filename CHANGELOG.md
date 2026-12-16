@@ -6,6 +6,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+## [0.9.0] — 2026-12-16
+
+### Added
+- **The six workflows are skills, and they load without a slash command.** `/bo:status`, `/bo:qcp`, `/bo:checklist`, `/bo:risk`, `/bo:process`, and `/bo:vocabulary` now live in `skills/<name>/SKILL.md`. Each description leads with when to use it (an uploaded Excel risk register, a Word procedure, a dashboard question), which is what Claude matches on. The slash names are unchanged, because a plugin skill runs as `/bo:<name>`. The files in `commands/` are thin aliases with `disable-model-invocation`, so a host that still lists commands keeps the old names, and the stub does not compete with the skill. The module skills (`bo-crm`, `bo-project`, `bo-hr`, `bo-khms`, `bo-guide`) use the same when-to-use shape.
+- **SessionStart and UserPromptSubmit hooks** in `hooks/hooks.json`. Session start adds a short brief (what BO is, the four connectors, the skills and when they fit). On a prompt, a hook suggests a skill when a file is attached or named: a spreadsheet to risk or checklist, a Word procedure to process or qcp. The router is Python 3 standard library, with a POSIX shell fallback. README records what runs in Claude Code and Cowork, and what claude.ai chat ignores.
+
 ## [0.8.0] — 2026-11-17
 
 ### Added

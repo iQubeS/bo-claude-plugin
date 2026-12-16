@@ -25,6 +25,12 @@ A Claude plugin that connects to Business Online's MCP servers, giving Claude di
 claude plugin install github:iQubeS/bo-claude-plugin
 ```
 
+On Claude Code 2.1.275 or later, once this repo is added as a marketplace:
+
+```
+/plugin install bo --marketplace iQubeS/bo-claude-plugin
+```
+
 MCP servers are configured as remote MCPs on the Claude tenant — no local token setup needed.
 
 ### Setting Up Auto-Sync (Webhook)
@@ -40,19 +46,23 @@ To keep the plugin automatically updated when changes are pushed to this repo:
 
 ## Usage
 
+You do not have to type a slash command. Each workflow is a skill, and the skill's description says **when** to use it. Claude loads that skill when the request matches: a question about the pipeline, an uploaded risk register, a Word procedure, a photo of a paper form. The slash names still work when you want them.
+
 ```
-/bo:status              # Quick platform overview
-/bo:qcp                 # Design a QCP (Quality Control Plan) template → <Title>.txt
-/bo:checklist           # Design a checklist/form template → .checklist.json
-/bo:risk                # Design or migrate a risk assessment template → .ra.json
-/bo:process             # Design, migrate or continue a process diagram → .diagram.json
-/bo:vocabulary          # Maintain risk sources, barrier library, obligations → .vocabularies.json
-/bo:bo-crm              # CRM operations guide
-/bo:bo-project          # Project management guide
-/bo:bo-hr               # HR module guide
-/bo:bo-khms             # QHSE/NCR guide
-/bo:bo-guide            # Full platform overview
+/bo:status              # Dashboard: pipeline, projects, open NCRs
+/bo:qcp                 # Design or migrate a QCP → <Title>.txt
+/bo:checklist           # Design or migrate a checklist/form → .checklist.json
+/bo:risk                # Design or migrate a risk assessment → .ra.json
+/bo:process             # Design, migrate, or continue a process diagram → .diagram.json
+/bo:vocabulary          # Maintain risk sources, barriers, obligations → .vocabularies.json
+/bo:bo-crm              # CRM: companies, contacts, leads
+/bo:bo-project          # Projects, departments, milestones
+/bo:bo-hr               # HR guidance (no live data)
+/bo:bo-khms             # NCR / avvik
+/bo:bo-guide            # How the platform fits together
 ```
+
+The six files in `commands/` are thin aliases for the skills of the same name. `claude plugin validate` registers both, for example the skill `bo:status` and the command `bo:status`. Each alias is marked `disable-model-invocation`, so a normal request matches the skill description rather than the stub. Typing the slash name runs whichever entry the host binds to that name. The stub's only instruction is to read and follow the skill file, so both paths do the same work.
 
 ### Design commands
 
@@ -167,20 +177,31 @@ bo-claude-plugin/
 │   ├── plugin.json          # Plugin manifest
 │   └── marketplace.json     # Marketplace distribution config
 ├── skills/
-│   ├── bo-crm/SKILL.md      # CRM module (29 tools)
-│   ├── bo-project/SKILL.md  # Project module (15 tools)
+│   ├── status/SKILL.md      # Dashboard. Loads when the user asks how things stand
+│   ├── qcp/SKILL.md         # QCP design, migration, continuation
+│   ├── checklist/SKILL.md   # Checklist and form templates
+│   ├── risk/SKILL.md        # Risk-assessment templates, including Excel registers
+│   ├── process/SKILL.md     # Process diagrams for BO Atlas
+│   ├── vocabulary/SKILL.md  # Risk sources, barrier library, obligations
+│   ├── bo-crm/SKILL.md      # CRM module (companies, contacts, leads)
+│   ├── bo-project/SKILL.md  # Project module
 │   ├── bo-hr/SKILL.md       # HR module (guidance only)
-│   ├── bo-khms/SKILL.md     # QHSE module (4 tools)
+│   ├── bo-khms/SKILL.md     # QHSE / NCR
 │   └── bo-guide/SKILL.md    # Platform guide
+├── commands/
+│   ├── status.md            # Thin alias for the status skill (/bo:status)
+│   ├── qcp.md               # Thin alias for the qcp skill
+│   ├── checklist.md         # Thin alias for the checklist skill
+│   ├── risk.md              # Thin alias for the risk skill
+│   ├── process.md           # Thin alias for the process skill
+│   └── vocabulary.md        # Thin alias for the vocabulary skill
+├── hooks/
+│   ├── hooks.json           # SessionStart and UserPromptSubmit
+│   ├── run-hook.sh          # POSIX launcher (python3, python, or py -3)
+│   ├── bo-hook.py           # Context text and file routing
+│   └── session-context.txt  # Static brief used at session start
 ├── agents/
 │   └── bo-assistant.md      # BO specialist agent (48 tools)
-├── commands/
-│   ├── status.md            # /bo:status dashboard command
-│   ├── qcp.md               # /bo:qcp — QCP template designer
-│   ├── checklist.md         # /bo:checklist — checklist template designer
-│   ├── risk.md              # /bo:risk — risk assessment template designer
-│   ├── process.md           # /bo:process — process diagram designer (BO Atlas)
-│   └── vocabulary.md        # /bo:vocabulary — risk vocabulary maintenance
 ├── assets/
 │   ├── qcp/                 # QCP schema, examples, artifact & rationale templates
 │   ├── checklist/           # Checklist schema, examples, artifact & import-guide templates
@@ -221,6 +242,34 @@ The plugin uses 4 BO MCP servers (48 tools) configured as remote MCPs on the Cla
 | Leads | 14 | Leads, pipeline overview, QCPs, timeline |
 | Projects | 15 | Projects, departments, types, QCPs, timeline |
 | NCR | 4 | NCR cards (list, get, create, update) |
+
+## Claude Code, Cowork, and claude.ai
+
+The same plugin folder loads a different subset of components on each surface. This table follows [Plugin feature support across platforms](https://claude.com/docs/plugins/platform-support).
+
+| Component | claude.ai chat | Cowork | Claude Code |
+| --- | --- | --- | --- |
+| Skills (`skills/<name>/SKILL.md`) | Loaded. Claude applies a skill when the task fits, and the `/` menu can pick one. | Loaded | Loaded. `/bo:<name>` runs it. |
+| Commands (`commands/*.md`) | Loaded as skills | Loaded. Type `/bo:<name>`. | Loaded |
+| Hooks (`hooks/hooks.json`) | Ignored, except in a conversation with the unified Claude experience | Run when the Cowork session is on your computer | Run |
+| Agents | Ignored, except in the unified experience | Loaded | Loaded |
+
+Skill descriptions are what make the plugin proactive in chat, where hooks do not run. The descriptions name the situation (an uploaded risk register, a Word procedure, a dashboard question), not only the file the skill produces.
+
+### What the hooks do
+
+Hooks are registered for the whole session, not only after a skill runs. Both are command hooks in `hooks/hooks.json`, with `"shell": "bash"`, and both run `hooks/run-hook.sh`.
+
+- **SessionStart** adds a short brief: what Business Online is, which connectors exist (CRM, Leads, Projects, NCR; HR has no live data), which skills exist, and when each one fits. It runs for a new session and again after resume, `/clear`, compaction, and fork. Plain text on stdout is the context. When `BO_COMPANY_NAME` or `BO_LANGUAGE` is set, the brief names the value from `CLAUDE_PLUGIN_OPTION_BO_COMPANY_NAME` and `CLAUDE_PLUGIN_OPTION_BO_LANGUAGE`.
+- **UserPromptSubmit** stays quiet unless the user attached a file or named one in the prompt. A spreadsheet points at the risk skill, or the checklist skill when the wording is a form. A hazard list, control catalogue, or legal register points at vocabulary. A Word procedure, PDF, or BPMN points at process or qcp. A `.diagram.json` points at process. Pasted text inside `<pasted_content>` is not treated as a file. A prompt that starts with `/` is left alone, because the slash command is already running. The `attachments` array on this event needs Claude Code v2.1.348 or later. Older versions still match a filename written in the prompt.
+
+### Limits of the hooks
+
+- The router is `hooks/bo-hook.py` (Python 3, standard library only). The launcher tries `python3`, then `python`, then `py -3`. With none of those, SessionStart still prints `hooks/session-context.txt`, and a prompt that names a file gets a shorter hint from the shell.
+- On Windows, `"shell": "bash"` uses Git Bash. Without Git Bash, Claude Code runs the hook in PowerShell and this script can fail. The skills still trigger from their descriptions.
+- A failing hook exits 0 and prints nothing, so it does not block the prompt.
+- Ordinary claude.ai chat ignores hooks. File routing there depends on the skill descriptions.
+- This plugin has no top-level `bin/` directory. claude.ai and Cowork refuse to install a plugin that has one.
 
 ## Security
 
