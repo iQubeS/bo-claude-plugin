@@ -1,5 +1,5 @@
 ---
-description: Business Online QHSE/KHMS module — Non-Conformance Reports (NCR/avvik), quality management, HSE incidents, audits, and corrective actions. Auto-invoked for NCR management, quality tracking, and HSE compliance.
+description: Use when the user wants to list, read, create, or follow up a non-conformance (NCR / avvik), or asks about QHSE incidents and corrective actions in Business Online. Confirm before creating or changing a record.
 argument-hint: "[NCR ID or search term]"
 allowed-tools:
   - Read

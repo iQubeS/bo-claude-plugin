@@ -1,5 +1,5 @@
 ---
-description: Business Online platform overview, architecture, and user guide. Use when users ask about BO capabilities, how modules connect, M365 integration, or need general platform guidance.
+description: Use when the user asks how Business Online works, how the modules connect, or wants platform guidance that is not a record lookup and not a template design. Covers architecture, M365, and where to look in the user manual.
 argument-hint: "[module name or platform question]"
 allowed-tools:
   - Read
