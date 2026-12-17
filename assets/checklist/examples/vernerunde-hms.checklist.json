@@ -40,11 +40,11 @@
       "required": true,
       "order": 4,
       "values": [
-        "Moseidveien 35",
-        "Strankaien 34",
-        "Nucleus Mall"
+        "Hovedkontor",
+        "Lager",
+        "Verksted"
       ],
-      "placeholder": "Moseidveien 35",
+      "placeholder": "Hovedkontor",
       "replicate": true
     },
     {
@@ -57,8 +57,8 @@
       "order": 5,
       "links": [
         {
-          "url": "https://iqubes2008.sharepoint.com/sites/QHSE/GoverningDocumentLibrary/MGT-PRO-00003 Brann- og Evakueringsplan Moseidveien 35.pdf",
-          "description": "Brann- og Evakueringsplan Moseidveien 35",
+          "url": "https://contoso.sharepoint.com/sites/QHSE/GoverningDocumentLibrary/MGT-PRO-00003 Brann- og evakueringsplan.pdf",
+          "description": "Brann- og evakueringsplan",
           "fileUrl": ""
         }
       ]

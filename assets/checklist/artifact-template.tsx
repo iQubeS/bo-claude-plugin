@@ -81,7 +81,7 @@ const INITIAL_CHECKLIST: Checklist = {
       type: 'choice',
       required: true,
       order: 2,
-      values: ['Moseidveien 35', 'Strankaien 34', 'Nucleus Mall'],
+      values: ['Hovedkontor', 'Lager', 'Verksted'],
       replicate: true,
     },
   ],
